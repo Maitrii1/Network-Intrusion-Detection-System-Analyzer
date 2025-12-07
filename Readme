@@ -1,0 +1,396 @@
+🛡️ Network Intrusion Detection System (NIDS) Analyzer
+
+📋 Overview
+
+A comprehensive Streamlit web application for analyzing Network Intrusion Detection System datasets, inspired by the HIKARI-2021 research paper. This tool generates synthetic network traffic data and implements machine learning models to detect various cyber attacks in simulated encrypted traffic.
+
+✨ Features
+
+📊 Data Generation
+
+· Synthetic network traffic dataset generator with configurable parameters
+· Multiple attack types: DoS (Denial of Service), Probe (Vulnerability Scanning), BruteForce (Password Attacks)
+· Realistic network features based on actual NIDS datasets (20+ features)
+· Encrypted traffic simulation (HTTPS/TLS protocols)
+· Configurable attack ratios (10% to 50%) and dataset sizes (1,000 to 10,000 samples)
+
+🔍 Analysis Capabilities
+
+· Interactive dataset exploration with real-time filtering
+· Feature correlation analysis and heatmap visualization
+· Statistical summaries and distribution analysis
+· Real-time data visualization with Plotly charts
+· Data export functionality to CSV format
+
+🤖 Machine Learning
+
+· Random Forest classifier implementation with hyperparameter tuning
+· Real-time model training and evaluation
+· Performance metrics: Accuracy, Precision, Recall, F1-Score
+· ROC curves and AUC analysis for multiclass classification
+· Feature importance ranking and visualization
+· Confusion matrix for model performance assessment
+
+📈 Visualizations
+
+· 3D scatter plots for multidimensional feature analysis
+· PCA (Principal Component Analysis) for dimensionality reduction
+· Parallel coordinates plots for pattern recognition
+· Interactive box plots and violin plots for distribution comparison
+· Bar charts and pie charts for attack type distribution
+
+🎮 User Interface
+
+· Multi-page navigation system with 6 distinct sections
+· Responsive sidebar with dataset configuration controls
+· Real-time metrics dashboard with key statistics
+· Interactive controls for model parameter tuning
+· Clean, modern UI with gradient themes and card-based layout
+
+🏗️ Architecture
+
+Technology Stack
+
+· Frontend: Streamlit (Python web framework)
+· Data Processing: Pandas, NumPy
+· Machine Learning: Scikit-learn (Random Forest, PCA, StandardScaler)
+· Visualization: Plotly, Plotly Express
+· Data Generation: Custom synthetic dataset generator
+
+Project Structure
+
+```
+nids-analyzer/
+│
+├── app.py                    # Main Streamlit application
+├── requirements.txt          # Python dependencies
+├── README.md                # This documentation
+```
+
+🚀 Quick Start
+
+Prerequisites
+
+· Python 3.8 or higher
+· pip (Python package manager)
+
+Installation
+
+1. Clone or download the project
+
+```bash
+git clone https://github.com/yourusername/nids-analyzer.git
+cd nids-analyzer
+```
+
+1. Install required packages
+
+```bash
+pip install -r requirements.txt
+```
+
+If requirements.txt is not available, install manually:
+
+```bash
+pip install streamlit pandas numpy plotly scikit-learn
+```
+
+Running the Application
+
+1. Navigate to the project directory
+
+```bash
+cd path/to/nids-analyzer
+```
+
+1. Launch the Streamlit app
+
+```bash
+streamlit run app.py
+```
+
+1. Access the application
+
+· Open your web browser
+· Navigate to http://localhost:8501
+· The application will load automatically
+
+📖 User Guide
+
+🏠 Home Page
+
+· Welcome screen with project overview
+· Quick statistics dashboard
+· Dataset preview with expandable view
+· Attack distribution progress bars
+
+📊 Dataset Explorer
+
+· Data Preview: View dataset with configurable rows
+· Column Types: Overview of data types in the dataset
+· Statistical Summary: Descriptive statistics for selected features
+· Attack Distribution: Pie charts and bar charts of attack types
+· Export: Download current dataset as CSV
+
+🔍 Feature Analysis
+
+· Scatter Plots: Interactive 2D plots of feature relationships
+· Distribution Analysis: Histograms and box plots for individual features
+· Correlation Matrix: Heatmap visualization of feature correlations
+· Real-time Filtering: Adjust sample size and features on the fly
+
+🤖 ML Training
+
+· Model Configuration: Adjust test split, tree count, and depth
+· Feature Selection: Choose which features to include in training
+· Training & Evaluation: One-click model training with real-time metrics
+· Performance Analysis: Confusion matrix, feature importance, ROC curves
+· Classification Report: Detailed precision, recall, and F1 scores
+
+📈 Visualizations
+
+· 3D Scatter Plots: Explore features in three dimensions
+· PCA Analysis: Dimensionality reduction with explained variance
+· Parallel Coordinates: Multidimensional pattern recognition
+· Violin Plots: Distribution comparison across attack types
+· Heatmaps: Visual representation of data values
+
+⚙️ Settings
+
+· Dataset Configuration: Adjust size, attack ratio, and random seed
+· Display Settings: Theme and visualization preferences
+· Regeneration: Create new synthetic datasets
+· About Section: Project information and acknowledgments
+
+🔧 Technical Implementation
+
+Synthetic Dataset Generation
+
+The application generates realistic network traffic data with:
+
+· 20+ Network Features: Including duration, byte counts, error rates, protocol types
+· Attack-Specific Patterns: Each attack type has unique statistical characteristics
+· Noise Injection: Realistic variability in feature values
+· Label Encoding: Proper classification labels for ML training
+
+Machine Learning Pipeline
+
+1. Data Preparation: Feature selection and scaling
+2. Model Training: Random Forest with configurable hyperparameters
+3. Evaluation: Comprehensive metrics and visualization
+4. Interpretation: Feature importance and error analysis
+
+Visualization Engine
+
+· Plotly Integration: Interactive, web-native charts
+· Real-time Updates: Dynamic chart generation based on user input
+· Responsive Design: Charts adapt to screen size and data volume
+· Color Coding: Consistent color schemes for attack types
+
+📊 Dataset Features
+
+Core Network Features
+
+· duration: Connection duration in seconds
+· protocol_type: Network protocol (TCP, UDP, ICMP)
+· src_bytes: Bytes sent from source to destination
+· dst_bytes: Bytes sent from destination to source
+· count: Number of connections to the same host
+· srv_count: Number of connections to the same service
+
+Error Rate Features
+
+· serror_rate: % of connections with SYN errors
+· srv_serror_rate: % of connections to same service with SYN errors
+· rerror_rate: % of connections with REJ errors
+· srv_rerror_rate: % of connections to same service with REJ errors
+
+Host-Based Features
+
+· dst_host_count: Connections to destination host
+· dst_host_srv_count: Connections to same service on destination host
+· dst_host_same_src_port_rate: % of connections to same source port
+· dst_host_error_rates: Various error rates at destination host
+
+Attack Characteristics
+
+· DoS Attacks: High source bytes, high error rates, frequent connections
+· Probe Attacks: Multiple connections to different services, varied protocols
+· BruteForce Attacks: High service counts, repeated connection attempts
+
+🎯 Research Basis
+
+This project is inspired by and implements methodologies from the HIKARI-2021 research paper:
+
+Paper Title: "Generating Network Intrusion Detection Dataset Based on Real and Encrypted Synthetic Attack Traffic"
+
+Key Implementations:
+
+· Synthetic encrypted attack traffic generation
+· Realistic background traffic patterns
+· Multiple attack vector simulation
+· Feature extraction based on real NIDS datasets
+· Machine learning evaluation framework
+
+🔍 Use Cases
+
+For Students & Learners
+
+· Understanding NIDS datasets and features
+· Learning about network attack patterns
+· Practicing machine learning on security data
+· Visualizing complex network traffic patterns
+
+For Researchers
+
+· Rapid prototyping of NIDS algorithms
+· Testing detection methods on synthetic data
+· Analyzing feature importance in attack detection
+· Comparing different machine learning approaches
+
+For Cybersecurity Professionals
+
+· Understanding attack signatures and patterns
+· Training on realistic synthetic traffic
+· Developing intuition for anomaly detection
+· Creating educational materials for teams
+
+⚙️ Configuration Options
+
+Dataset Settings
+
+· Sample Size: 1,000 to 10,000 records
+· Attack Ratio: 10% to 50% of total samples
+· Random Seed: Reproducible data generation
+· Feature Count: 20+ realistic network features
+
+Model Settings
+
+· Test Split: 10% to 50% of data for testing
+· Number of Trees: 10 to 200 Random Forest estimators
+· Max Depth: 3 to 20 levels in decision trees
+· Feature Selection: Customizable feature sets
+
+📈 Performance Metrics
+
+Model Evaluation
+
+· Accuracy: Overall correct prediction rate
+· Precision: Correct attack predictions among all attack predictions
+· Recall: Correct attack predictions among all actual attacks
+· F1-Score: Harmonic mean of precision and recall
+· AUC-ROC: Area under ROC curve for each attack class
+
+Visualization Metrics
+
+· Confusion Matrix: Detailed error analysis by class
+· Feature Importance: Ranking of most predictive features
+· ROC Curves: Trade-off between true positive and false positive rates
+· Distribution Charts: Statistical properties of each feature
+
+🛠️ Development
+
+Running in Development Mode
+
+```bash
+# Development with auto-reload
+streamlit run app.py --server.runOnSave true
+
+# Custom port
+streamlit run app.py --server.port 8502
+
+# Enable debugging
+streamlit run app.py --logger.level debug
+```
+
+Project Structure Extension
+
+For larger deployments, consider separating into modules:
+
+```python
+# data_generator.py
+def generate_dataset():
+    # Synthetic data generation logic
+
+# ml_utils.py  
+def train_model():
+    # ML training logic
+
+# visualization.py
+def create_plots():
+    # Plotting functions
+```
+
+Adding New Features
+
+1. New Attack Types: Modify the generate_synthetic_nids_dataset function
+2. Additional Metrics: Extend the ML evaluation section
+3. Custom Visualizations: Add new Plotly chart types
+4. Data Import: Add CSV upload functionality for real datasets
+
+🔒 Security Considerations
+
+Data Privacy
+
+· All data is synthetically generated
+· No real network traffic or personal information
+· Suitable for research and educational use
+· No external data dependencies
+
+Safe Implementation
+
+· Local processing only (no data leaves your machine)
+· No external API calls or data sharing
+· Open-source, transparent codebase
+· No authentication required for local use
+
+📚 Educational Resources
+
+Related Concepts
+
+· Network Intrusion Detection Systems (NIDS)
+· Machine Learning in Cybersecurity
+· Network Traffic Analysis
+· Anomaly Detection Techniques
+· Feature Engineering for Security Data
+
+Further Reading
+
+· HIKARI-2021 Research Paper
+· CICIDS-2017 Dataset Documentation
+· UNSW-NB15 Dataset Overview
+· KDD Cup 1999 Dataset Description
+· Scikit-learn Random Forest Documentation
+
+🤝 Contributing
+
+Contributions are welcome! Here's how you can help:
+
+1. Report Issues: Found a bug? Create an issue with details
+2. Feature Requests: Suggest new features or improvements
+3. Code Contributions: Fork the repo and submit pull requests
+4. Documentation: Help improve this README or add tutorials
+
+Development Guidelines
+
+· Follow Python PEP 8 style guide
+· Add comments for complex logic
+· Include docstrings for functions
+· Update requirements.txt for new dependencies
+· Test changes before submitting
+
+📄 License
+
+This project is licensed under the MIT License - see the LICENSE file for details.
+
+🙏 Acknowledgments
+
+· HIKARI-2021 Researchers: For their groundbreaking work on encrypted NIDS datasets
+· Streamlit Team: For creating an amazing framework for data apps
+· Scikit-learn Developers: For excellent machine learning tools
+· Plotly Team: For powerful interactive visualisation 
+---
+
+⭐ If you find this project useful, please give it a star on GitHub!
+
+---
